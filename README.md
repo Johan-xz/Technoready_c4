@@ -1,150 +1,153 @@
-# Sprint 1 Challenge 4: Non-Relational Databases for Storing JSON Data: Technical report
+# Tattler - Restaurant Directory REST API
 
-Report made by Johan Alejandro Gloria González  
+This project is a robust backend REST API for **Tattler**, a modern restaurant directory application. It is designed to provide personalized user experiences by serving dynamic, up-to-date data.
 
-NAO ID: 3346
+The API is built with a focus on scalability and performance, leveraging a non-relational database to handle complex data structures and advanced queries, such as geospatial searches.
 
-Date: 07/10/2025
+## Table of Contents
 
-In-Mexico Program Backend
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Prerequisites](#prerequisites)
+- [Getting Started](#getting-started)
+- [API Endpoints](#api-endpoints)
+- [Author](#author)
 
-Table of Contents
+## Features
 
-# Project description
+-   **Create and List Restaurants:** Core functionality to manage the restaurant directory.
+-   **Advanced Filtering:** Filter restaurants by various fields like city or cuisine type.
+-   **Geospatial Search:** Find restaurants within a specific radius from a given longitude and latitude (e.g., "near me" functionality).
+-   **Complex Aggregations:** Get curated lists, such as the top-rated restaurants for a specific cuisine, using MongoDB's Aggregation Pipeline.
+-   **Secure Environment:** Manages sensitive information like database credentials using environment variables.
 
-This Project Pretend to make a REST API for the Tatler, a restaurant directory, into a modern application that provides personalized user experiences using up-to-date data and personal preferences.
+## Tech Stack
 
-To achieve this, the team will use MongoDB as the non-relational database and Express.js to develop a REST API that allows dynamic interaction with the application.
+-   **Backend:** Node.js, Express.js
+-   **Database:** MongoDB (with Mongoose ODM)
+-   **Environment Management:** Dotenv
+-   **Development Tools:** Nodemon
+-   **API Testing:** Postman
+-   **Version Control:** Git, GitHub
 
-# MongoDB
+## Project Structure
 
-MongoDB is like a "smart and flexible storage system" for organizing information in your digital applications, such as a restaurant API. Imagine it as shelves with drawers of different sizes and shapes, where you can store photos, notes, and various details without worrying about a strict format. It was created in 2009 and is very popular today for web and mobile apps because it's fast and adapts easily to changes.
-
-### **How It Works in Simple Terms**
-
-- **Storage in "Documents"**: Instead of fixed tables with columns (like in Excel or a planner), MongoDB stores data in "documents" similar to JSON files (a lightweight format like a digital sticky note). For example, for a restaurant, one document might include the name, hours, phone, and rating all in one place. If you want to add "customer reviews" later, no problem! It doesn't force every restaurant to have the exact same fields.
-- **NoSQL vs. SQL (For Comparison)**: Traditional databases (SQL, like MySQL) are like a perfectly organized spreadsheet with rows and columns – great for predictable data, but tricky if you change your mind. MongoDB is "NoSQL," meaning "not only SQL": it's more free-form and handles unstructured data (like social media or e-commerce) without rigid rules.
-- **Collections Instead of Tables**: Think of "collections" as themed folders. A "restaurants" collection could hold hundreds of documents (one per restaurant), and you can easily search by city or cuisine type.
-
-### **Why Use It in the REST API project**
-
-- **Easy for Beginners and Teams**: If you're building an app with Node.js and Express (like yours), MongoDB integrates seamlessly with libraries like Mongoose, which acts as a "translator" to handle data without hassle. For example, you can import the restaurant CSV I provided and store it directly in MongoDB so your API serves it via endpoints (e.g., "/restaurants?city=NewYork").
-- **Practical Advantages**:
-    - **Scalability**: It handles millions of users or growing data without crashing (used by companies like Netflix or eBay).
-    - **Speed**: Ideal for real-time apps, like searching restaurants by location with Google Maps.
-    - **Free and Accessible**: The basic version is free (MongoDB Community), and you can use it locally on your Mac or in the cloud (Atlas, like a Google Drive for databases – free for small projects).
-    - **Security and Flexibility**: Protects sensitive data (e.g., phone numbers) and lets you add new fields without rewriting everything.
-- **Simple Disadvantages**: If your data is very structured and predictable (like banking finances), a SQL database might be better. MongoDB shines in dynamic projects like yours.
-
-### **How to Get Started**
-
-1. **Installation**: Download from **mongodb.com** (choose macOS). Or use MongoDB Atlas in the cloud: Create a free account, and in minutes, you have a ready database without installing anything.
-2. **User -Friendly Tools**: Use MongoDB Compass (a graphical app like a file explorer) to view and edit data visually, no code needed.
-3. **In Your Project**: With Node.js, install **`npm install mongoose`**, connect in your code (e.g., **`mongoose.connect('mongodb://localhost/restaurants')`**), and save CSV data as documents.
-4. **Relatable Example**: For restaurants, a document would be like: **`{ "name": "Pizza Palace", "hours": "11:00-22:00", "rating": "4.2/5" }`**. Easy to read and update!
-5. Once you download Mongodb, use it on the Command line or GUI like MongoDB Compass, the initial look is like this:
-
-![image.png](assets/image.png)
-
-1. then, click on “create free cluster” and  redirect you to MongoDB Atlas.
-2. you have a project by default using Mongo like Project0 but if you want to create an specific project you can do it.
-
-![image.png](assets/image%201.png)
-
-1. then select create free cluster
-
-![image.png](assets/image%202.png)
-
-1. you choose your deploy for your cluster like the plan and provider
-
-![image.png](assets/image%203.png)
-
-1. then, shows up a connection for screen to connect your cluster, keep the username and password, then use the connection link in the second poin to and add it into MongoDB compass.
-
-![image.png](assets/image%204.png)
-
-1. using mongo compass, to make the connection 
-
-![image.png](assets/image%205.png)
-
-1. and put the URI proposed by Mongo Atlas here, then click save and connect.
-
-1. Once you connect the cluster , you need to create a database and a collection name.
-
-1. import the data you want to use, like a CSV file.
-
-![image.png](assets/image%206.png)
-
-1. you can see what you want to import the database and unselect the fields you don’t want to use
-
-![image.png](assets/image%207.png)
-
-1. After you ended the import, you can see how Mongo configures them. and you can edit, copy, clone and eliminate them.
-
-![image.png](assets/image%208.png)
-
-to make a backup about the local database use the command line using this command.
-
-![image.png](assets/image%209.png)
-
-# Express.js
-
-**Express.js** is a **streamlined framework** for Node.js that provides structure and tools to build web applications faster and more efficiently.
-
-In technical terms, **Express.js is a minimal, unopinionated web framework for Node.js** used primarily to build:
-
-- **RESTful APIs:** Backend systems that communicate with frontends (React, Angular, Vue) and mobile apps.
-- **Web Applications:** Where the server generates and delivers HTML pages to browsers.
-
-### Key Advantages of Express
-
-While Node.js can create servers on its own, Express offers crucial benefits:
-
-1. **Clean Routing:**
-    - **Without Express:** You'd need complex if/else statements to handle different URLs.
-    - **With Express:** Define routes by connecting URLs and HTTP methods to specific functions.
-2. `<i>// GET request to the homepage</i>
-app.get('/', (req, res) => { res.send('Welcome to the homepage!');
-});
-<i>// POST request to create a new user</i>
-app.post('/users', (req, res) => { <i>// Logic to create a user...</i>
-});`
-3. **Middleware:**Functions that run between request and response. **Middleware processes incoming requests** with access to req, res, and next() to continue the chain.Request → [Middleware 1] → [Middleware 2] → [Route Handler] → ResponseCommon middleware tasks:
-    - **Authentication checks**
-    - **Request logging**
-    - **Parsing request data**
-    - **Error handling**
-    - **Serving static files**
-4. **Flexibility:**Express doesn't dictate project structure or technology choices, giving you freedom to organize as needed.
-5. **Rich Ecosystem:**Access a vast collection of ready-made middleware packages for common tasks from authentication to file uploads.
-
-### "Hello, World!" Example
-
-Basic Express server responding with "Hello, World!":
-
-1. **Install:** npm install express
-2. **Code (app.js):**
-
-```jsx
-// 1. Import Express
-const express = require('express');
-const app = express();
-const port = 3000;
-
-// 2. Define a route
-app.get('/', (req, res) => {
-  res.send('Hello, World!');
-});
-
-// 3. Start the server
-app.listen(port, () => {
-  console.log(`Server listening at http://localhost:${port}`);
-});
+The project follows a modular architecture based on the principle of **separation of concerns** to ensure the code is maintainable and scalable.
 
 ```
+tattler-api/
+├── .env                  # Environment variables (DB_URI, PORT)
+├── .gitignore            # Files ignored by Git
+├── package.json          # Project dependencies and scripts
+├── server.js             # Application entry point and server setup
+└── src/
+    ├── config/
+    │   └── database.js   # MongoDB connection logic
+    ├── controllers/
+    │   └── restaurantController.js # Business logic for each route
+    ├── models/
+    │   └── restaurantModel.js    # Mongoose data schema and model
+    └── routes/
+        └── restaurantRoutes.js   # API endpoint definitions
+```
 
-Run with node app.js and visit [http://localhost:3000](http://localhost:3000) to see your message.
+## Prerequisites
 
-**Express enhances Node.js** by simplifying its networking capabilities, allowing you to build applications quickly and efficiently. It's the standard foundation for most Node.js backend projects.
+Before you begin, ensure you have the following installed on your local machine:
+-   [Node.js](https://nodejs.org/en/) (v18.x or later)
+-   [npm](https://www.npmjs.com/) (comes with Node.js)
+-   [Git](https://git-scm.com/)
+-   A **MongoDB Atlas connection string (URI)**. You can get a free one from the [MongoDB Atlas website](https://www.mongodb.com/cloud/atlas/register).
 
-##
+## Getting Started
+
+Follow these steps to get the project up and running on your local machine.
+
+**1. Clone the repository**
+```bash
+git clone https://github.com/your-username/your-repo-name.git
+cd your-repo-name
+```
+
+**2. Install dependencies**
+```bash
+npm install
+```
+
+**3. Create the environment file**
+Create a file named `.env` in the root of the project and add the following variables. Replace the placeholder with your actual MongoDB Atlas connection string.
+
+```env
+# .env.example
+PORT=5000
+MONGO_URI=mongodb+srv://your_user:your_password@your_cluster.mongodb.net/your_database?retryWrites=true&w=majority
+```
+
+**4. Run the application**
+Start the server in development mode. Nodemon will automatically restart the server whenever you save a file.
+
+```bash
+npm run dev
+```
+You should see the following messages in your terminal, confirming that the server is running and connected to the database:
+```
+MongoDB Connected: <your_cluster_host>
+Tattler server running on port 5000
+```
+
+## API Endpoints
+
+All endpoints are available under the base URL: `http://localhost:5000/api/restaurants`
+
+#### 1. Create a Restaurant
+-   **Method:** `POST`
+-   **URL:** `/`
+-   **Body (raw/json):**
+    ```json
+    {
+      "name": "Steakhouse Grill",
+      "openingDays": "Thursday to Sunday",
+      "schedule": "19:00-23:00",
+      "cellphone": "-6553",
+      "priceRank": "$$$",
+      "address": {
+        "street": "505 Grill Avenue",
+        "city": "Chicago",
+        "postalCode": "IL 60601"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [-87.6553, 41.9484]
+      },
+      "cookingType": "American",
+      "qualification": "4.4/5 (Google Maps)"
+    }
+    ```
+
+#### 2. Get All Restaurants (with Filters)
+-   **Method:** `GET`
+-   **URL:** `/`
+-   **Query Parameters (Optional):**
+    -   `city`: Filter by city name (e.g., `?city=Chicago`)
+    -   `cookingType`: Filter by cuisine (e.g., `?cookingType=American`)
+
+#### 3. Get Restaurants Near Me (Geospatial Search)
+-   **Method:** `GET`
+-   **URL:** `/nearme`
+-   **Query Parameters (Required):**
+    -   `lng`: Longitude (e.g., `-87.65`)
+    -   `lat`: Latitude (e.g., `41.94`)
+    -   `distance`: Radius in kilometers (e.g., `5`)
+-   **Example URL:** `/nearme?lng=-87.65&lat=41.94&distance=5`
+
+#### 4. Get Top-Rated Restaurants (Aggregation)
+-   **Method:** `GET`
+-   **URL:** `/top-rated`
+-   **Query Parameters (Required):**
+    -   `cookingType`: Filter by cuisine to find the top-rated ones.
+-   **Example URL:** `/top-rated?cookingType=American`
+
+## Author
+
+Crafted by **Johan Alejandro Gloria González**

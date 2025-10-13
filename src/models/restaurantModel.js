@@ -20,6 +20,17 @@ const restaurantSchema = new mongoose.Schema({
     type: String,
     required: true,
   },
+  location: {
+    type: {
+      type: String,
+      enum: ['Point'], // GeoJSON Point
+      required: true,
+    },
+    coordinates: {
+      type: [Number], // number array: [longitude, latitude]
+      required: true,
+    },
+  },
   // We can group location fields into a nested object for better organization
   address: {
     street: { type: String, required: true },  // "location"
@@ -40,4 +51,6 @@ const restaurantSchema = new mongoose.Schema({
   timestamps: true, // This will still add createdAt and updatedAt
 });
 
+// Create a 2dsphere index on location for geospatial queries
+restaurantSchema.index({ location: '2dsphere' });
 module.exports = mongoose.model('Restaurant', restaurantSchema);

@@ -2,8 +2,11 @@ const express = require('express');
 const dotenv = require('dotenv');
 const connectDB = require('./src/config/database');
 
+console.log("Starting Tattler server...");
 // Charge environment variables
-dotenv.config();
+dotenv.config({debug: true});
+console.log("After config");
+console.log('MONGO_URI:', process.env.MONGO_URI);
 
 // connect to database
 connectDB();

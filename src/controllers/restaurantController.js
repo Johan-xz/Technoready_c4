@@ -43,6 +43,74 @@ exports.getRestaurants = async (req, res) => {
     res.status(500).json({ success: false, error: 'Error del servidor' });
   }
 };
+//New function added to get restaurants near a specific location
+// @desc    Get restaurants near a specific location
+// @route   GET /api/restaurants/nearby?lng=...&lat=...&distance=...
+exports.getRestaurantsNearMe = async (req, res) => {
+  try {
+    const { lng, lat, distance } = req.query;
 
-// NOTE: The function 'addCommentAndRating' has been removed
-// because the new data model does not support comments or ratings in the same way.
+    if (!lng || !lat || !distance) {
+      return res.status(400).json({ success: false, error: 'Por favor, proporciona longitud, latitud y distancia.' });
+    }
+
+    const longitude = parseFloat(lng);
+    const latitude = parseFloat(lat);
+    const radius = parseFloat(distance) / 6378.1; // Radius in radians (distance in km / Earth's radius in km)
+
+    const restaurants = await Restaurant.find({
+      location: {
+        $geoWithin: { $centerSphere: [[longitude, latitude], radius] }
+      }
+    });
+
+    res.status(200).json({
+      success: true,
+      count: restaurants.length,
+      data: restaurants,
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, error: 'Error del servidor' });
+  }
+};
+
+//New function added to get top-rated restaurants by cooking type
+// @desc    Get top-rated restaurants by cooking type
+// @route   GET /api/restaurants/top-rated?cookingType=...
+exports.getTopRatedRestaurants = async (req, res) => {
+  try {
+    const { cookingType } = req.query;
+
+    if (!cookingType) {
+      return res.status(400).json({ success: false, error: 'Por favor, proporciona un tipo de cocina (cookingType).' });
+    }
+
+    // 1. Define the pipeline or aggregation stages
+    const pipeline = [
+      {
+        // Stage 1: $match - Filter only those that match the cooking type
+        $match: { cookingType: { $regex: cookingType, $options: 'i' } }
+      },
+      {
+        // Stage 2: $sort - Order by rating in descending order
+        $sort: { qualification: -1 } // -1 for descending, 1 for ascending
+      },
+      {
+        // Stage 3 (Optional): $limit - Return just the top 5
+        $limit: 5
+      }
+    ];
+
+    // 2. Execute the pipeline with the aggregate method
+    const restaurants = await Restaurant.aggregate(pipeline);
+
+    res.status(200).json({
+      success: true,
+      count: restaurants.length,
+      data: restaurants,
+    });
+
+  } catch (error) {
+    res.status(500).json({ success: false, error: 'Error del servidor' });
+  }
+};
