@@ -1,11 +1,3 @@
-¡Claro que sí! Agregar la estructura del proyecto al `README.md` es una excelente práctica. Ayuda a cualquier persona que vea el código a entender rápidamente dónde encontrar cada cosa.
-
-He insertado la sección "Project Structure" justo después de "Tech Stack".
-
----
-
-Aquí está el `README.md` completo con la nueva sección:
-
 # Tattler - Restaurant Directory REST API
 
 This project is a robust backend REST API for **Tattler**, a modern restaurant directory application. It is designed to provide personalized user experiences by serving dynamic, up-to-date data.
@@ -158,4 +150,4 @@ All endpoints are available under the base URL: `http://localhost:5000/api/resta
 
 ## Author
 
-Crafted with ❤️ by **Johan Alejandro Gloria González**
+Crafted by **Johan Alejandro Gloria González**
